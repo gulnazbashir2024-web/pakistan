@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunarmand Pakistan – Skill Se Kamyabi</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/i18next@latest/dist/umd/i18next.min.js"></script>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body class="light-mode">
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <h1 class="loader-text">Hunarmand Pakistan</h1>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="nav-container container">
+            <div class="logo">
+                <span class="logo-text">Hunarmand <span class="accent">Pakistan</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#how-it-works" data-i18n="nav.howItWorks">کیسے کام کرتا ہے</a>
+                <a href="#skill-board" data-i18n="nav.skills">ہنر بورڈ</a>
+                <a href="#community-hub" data-i18n="nav.community">کمیونٹی</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+                <button id="lang-toggle" class="lang-btn">English</button>
+                <button class="cta-btn sm primary" data-i18n="nav.join">شامل ہوں</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-i18n="hero.title">اپنا ہنر بانٹیں، نیا ہنر سیکھیں</h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">
+                        پاکستان کا پہلا ہنر تبادلہ پلیٹ فارم۔ آپ کا ہنر کسی کی ضرورت ہے، اور کسی کا ہنر آپ کا مستقبل۔
+                    </p>
+                    <div class="hero-btns">
+                        <button id="hero-add-skill" class="cta-btn primary" data-i18n="hero.ctaPrimary">اپنا ہنر شامل
+                            کریں</button>
+                        <button id="hero-find-skills" class="cta-btn secondary" data-i18n="hero.ctaSecondary">ہنر تلاش
+                            کریں</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800"
+                        alt="Skill Exchange" class="hero-img glass">
+                    <div class="floating-icon icon-1"><i data-lucide="code"></i></div>
+                    <div class="floating-icon icon-2"><i data-lucide="palette"></i></div>
+                    <div class="floating-icon icon-3"><i data-lucide="camera"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-it-works section-padding">
+            <div class="container">
+                <h2 class="section-title text-center" data-i18n="how.title">کیسے کام کرتا ہے؟</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-icon"><i data-lucide="user-plus"></i></div>
+                        <h3 data-i18n="how.step1Title">پروفائل بنائیں</h3>
+                        <p data-i18n="how.step1Desc">اپنے ہنر اور تجربے کے ساتھ رجسٹر ہوں۔</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i data-lucide="list"></i></div>
+                        <h3 data-i18n="how.step2Title">اپنا ہنر لسٹ کریں</h3>
+                        <p data-i18n="how.step2Desc">بتائیں کہ آپ کیا سکھا سکتے ہیں اور کیا سیکھنا چاہتے ہیں۔</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i data-lucide="zap"></i></div>
+                        <h3 data-i18n="how.step3Title">میچ کریں اور سیکھیں</h3>
+                        <p data-i18n="how.step3Desc">مناسب ہنر مند ساتھی تلاش کریں اور تبادلہ شروع کریں۔</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Skill Board -->
+        <section id="skill-board" class="skill-board section-padding bg-light">
+            <div class="container">
+                <div class="section-header flex-between">
+                    <div>
+                        <h2 class="section-title" data-i18n="skills.boardTitle">لائیو ہنر بورڈ</h2>
+                        <p class="section-subtitle" data-i18n="skills.boardSubtitle">ابھی دستیاب ہنر اور تبادلے کے
+                            مواقع۔</p>
+                    </div>
+                    <div class="filters">
+                        <select id="category-filter" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="freelancing">Freelancing</option>
+                            <option value="design">Graphic Design</option>
+                            <option value="it">IT Skills</option>
+                            <option value="cooking">Cooking</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="skills-grid" id="skills-container">
+                    <!-- Loading Spinner -->
+                    <div id="skills-loader" class="loader-container">
+                        <div class="spinner"></div>
+                        <p>ہنر تلاش کیے جا رہے ہیں...</p>
+                    </div>
+                    <!-- Cards will be injected by JS -->
+                </div>
+                <div class="text-center mt-3">
+                    <button class="cta-btn secondary" data-i18n="skills.viewAll">مزید دیکھیں</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart AI Match Section -->
+        <section class="ai-match-section section-padding">
+            <div class="container ai-grid glass">
+                <div class="ai-content">
+                    <h2 class="section-title" data-i18n="ai.title">سمارٹ AI ہم آہنگی</h2>
+                    <p class="section-subtitle" data-i18n="ai.subtitle">ہمارا جدید سسٹم آپ کے لیے بہترین ہنر مند ساتھی
+                        تلاش کرتا ہے۔</p>
+                    <div class="ai-match-mockup">
+                        <div class="match-item teach">
+                            <span data-i18n="ai.youTeach">You Teach</span>
+                            <div class="match-card">Canva</div>
+                        </div>
+                        <div class="match-arrow"><i data-lucide="arrow-right-left"></i></div>
+                        <div class="match-item learn">
+                            <span data-i18n="ai.youLearn">You Learn</span>
+                            <div class="match-card">English</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-radar">
+                    <div class="radar-animation">
+                        <div class="radar-circle"></div>
+                        <div class="radar-circle"></div>
+                        <div class="radar-circle"></div>
+                        <div class="radar-scanner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section class="highlights-section section-padding bg-light">
+            <div class="container highlights-grid">
+                <div class="highlight-card career-restart">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=600" alt="Career"
+                        class="card-img">
+                    <div class="badge-glow" data-i18n="highlights.careerBadge">Career Restart</div>
+                    <h3 data-i18n="highlights.careerTitle">کیرئیر کا نیا آغاز</h3>
+                    <p data-i18n="highlights.careerDesc">بریک کے بعد واپسی؟ ہم آپ کو جدید مہارتیں سیکھنے میں مدد دیں گے۔
+                    </p>
+                    <button class="cta-btn sm primary" data-i18n="highlights.explore">مزید جانیے</button>
+                </div>
+                <div class="highlight-card women-empowerment highlight-green">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600"
+                        alt="Women Empowerment" class="card-img">
+                    <div class="badge-glow" data-i18n="highlights.womenBadge">Women Led</div>
+                    <h3 data-i18n="highlights.womenTitle">خواتین کو بااختیار بنانا</h3>
+                    <p data-i18n="highlights.womenDesc">گھر بیٹھے اپنے ہنر سے کمائیں اور دوسروں کو سکھائیں۔</p>
+                    <button class="cta-btn sm primary" data-i18n="highlights.explore">مزید جانیے</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section id="success-stories" class="success-stories section-padding">
+            <div class="container">
+                <h2 class="section-title text-center" data-i18n="stories.title">کامیابی کی کہانیاں</h2>
+                <div class="stories-carousel-wrapper">
+                    <div class="stories-carousel" id="stories-carousel">
+                        <div class="story-slide active">
+                            <div class="story-card glass">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200"
+                                    alt="Sarah" class="story-avatar">
+                                <p class="story-text" data-i18n="stories.story1">"میں نے یہاں سے سلائی کڑھائی سیکھی اور
+                                    اب میں اپنا چھوٹا کاروبار چلا رہی ہوں۔"</p>
+                                <h4 class="story-author">سارہ خان - لاہور</h4>
+                            </div>
+                            <div class="story-card glass">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200"
+                                    alt="Ahmed" class="story-avatar">
+                                <p class="story-text" data-i18n="stories.story2">"ہنر مند ویب سائٹ کی بدولت میں نے اپنے
+                                    فارغ وقت میں گرافک ڈیزائننگ سیکھی۔"</p>
+                                <h4 class="story-author">احمد علی - کراچی</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-prev"><i data-lucide="chevron-right"></i></button>
+                        <button class="nav-next"><i data-lucide="chevron-left"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust & Safety Section -->
+        <section class="trust-section section-padding bg-light">
+            <div class="container trust-grid">
+                <div class="trust-content">
+                    <h2 class="section-title" data-i18n="trust.title">اعتبار اور تحفظ</h2>
+                    <p class="section-subtitle" data-i18n="trust.desc">آپ کی حفاظت ہماری ترجیح ہے۔ ہم محفوظ ہنر کے
+                        تبادلے کے لیے سخت اصول اپناتے ہیں۔</p>
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i data-lucide="shield-check"></i>
+                            <span data-i18n="trust.verified">تصدیق شدہ ممبران</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i data-lucide="star"></i>
+                            <span data-i18n="trust.ratings">ریٹنگ سسٹم</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i data-lucide="flag"></i>
+                            <span data-i18n="trust.support">رپورٹ اور سپورٹ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trust-visual collage">
+                    <div class="verified-mockup glass">
+                        <div class="verified-icon"><i data-lucide="check-circle-2"></i></div>
+                        <h4 data-i18n="trust.badgeTitle">Verified Skill Provider</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="blog-section section-padding">
+            <div class="container">
+                <h2 class="section-title text-center" data-i18n="blog.title">بلاگ اور ٹپس</h2>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-img"></div>
+                        <div class="blog-body">
+                            <h3 data-i18n="blog.post1">فری لانسنگ کے لیے 5 اہم ہنر</h3>
+                            <p data-i18n="blog.post1Desc">پاکستان میں 2026 کے بہترین فری لانسنگ مواقع۔</p>
+                            <a href="#" class="read-more" data-i18n="blog.readMore">مزید پڑھیں...</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"></div>
+                        <div class="blog-body">
+                            <h3 data-i18n="blog.post2">ہنر کے تبادلے کا بہترین طریقہ</h3>
+                            <p data-i18n="blog.post2Desc">اپنے ہنر کو دوسروں کے ساتھ کیسے مؤثر طریقے سے بانٹیں۔</p>
+                            <a href="#" class="read-more" data-i18n="blog.readMore">مزید پڑھیں...</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Hub Section -->
+        <section id="community-hub" class="community-hub section-padding">
+            <div class="container community-grid">
+                <div class="community-content">
+                    <h2 class="section-title" data-i18n="community.title">ہنر مند کمیونٹی ہب</h2>
+                    <p class="section-subtitle" data-i18n="community.subtitle">پاکستان بھر کے ہنر مندوں سے جڑیں اور اپنی
+                        معلومات بانٹیں۔</p>
+                    <div class="community-actions">
+                        <button id="community-join" class="cta-btn primary" data-i18n="community.join">کمیونٹی میں شامل
+                            ہوں</button>
+                        <button id="community-forum" class="cta-btn secondary" data-i18n="community.forum">ڈسکشن
+                            فورم</button>
+                    </div>
+                </div>
+                <div class="community-feed glass">
+                    <h4 data-i18n="community.recent">حالیہ سرگرمی</h4>
+                    <div class="feed-item">
+                        <div class="feed-icon"><i data-lucide="message-square"></i></div>
+                        <div class="feed-text">
+                            <strong>Zainab</strong> نے کینوا کے بارے میں ایک نیا سوال پوچھا۔
+                        </div>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-icon"><i data-lucide="user-plus"></i></div>
+                        <div class="feed-text">
+                            <strong>Ahmed</strong> ابھی کمیونٹی میں شامل ہوئے۔
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section bg-soft">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="1000">0</h3>
+                    <p data-i18n="stats.skills">Skills Shared</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="500">0</h3>
+                    <p data-i18n="stats.members">Active Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="300">0</h3>
+                    <p data-i18n="stats.stories">Success Stories</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <div class="logo">Hunarmand <span class="accent">Pakistan</span></div>
+                <p data-i18n="footer.tagline">Skill Se Kamyabi - Empowering Pakistan.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer.about">ہمارے بارے میں</a></li>
+                    <li><a href="#" data-i18n="footer.contact">رابطہ کریں</a></li>
+                    <li><a href="#" data-i18n="footer.privacy">پرائیویسی پالیسی</a></li>
+                    <li><a href="#" id="admin-login-link">Admin Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4 data-i18n="footer.follow">ہمیں فالو کریں</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com/hunarmandpakistan" target="_blank" class="icon-link"><i
+                            data-lucide="facebook"></i></a>
+                    <a href="https://instagram.com/hunarmandpakistan" target="_blank" class="icon-link"><i
+                            data-lucide="instagram"></i></a>
+                    <a href="https://twitter.com/hunarmandpk" target="_blank" class="icon-link"><i
+                            data-lucide="twitter"></i></a>
+                    <a href="https://linkedin.com/company/hunarmandpakistan" target="_blank" class="icon-link"><i
+                            data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Hunarmand Pakistan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <button id="dashboard-trigger" class="float-btn dashboard-btn">
+            <i data-lucide="layout-dashboard"></i>
+            <span class="tooltip">Dashboard</span>
+        </button>
+        <button id="chat-trigger" class="float-btn chat-btn">
+            <i data-lucide="message-square"></i>
+            <span class="tooltip">Chat</span>
+        </button>
+        <a href="https://wa.me/923000000000" target="_blank" class="float-btn whatsapp-btn">
+            <i data-lucide="phone"></i>
+            <span class="tooltip">Support</span>
+        </a>
+    </div>
+
+    <!-- Dashboard Modal Mockup -->
+    <div id="dashboard-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button id="modal-close" class="modal-close"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2 data-i18n="dashboard.title">میرا ہنر ڈیش بورڈ</h2>
+            </div>
+            <div class="dashboard-grid-modal">
+                <div class="dashboard-card user-skills">
+                    <h4 data-i18n="dashboard.mySkills">میرے ہنر (My Skills)</h4>
+                    <div id="my-skills-list" class="skills-mini-list">
+                        <!-- User's skills will appear here -->
+                        <p class="text-muted">No skills added yet.</p>
+                    </div>
+                </div>
+                <div class="dashboard-card progress-tracker">
+                    <h4 data-i18n="dashboard.progressTitle">سیکھنے کی رفتار</h4>
+                    <div class="progress-bar-container">
+                        <div class="progress-info">
+                            <span>English Speaking</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card active-swaps">
+                    <h4 data-i18n="dashboard.swapsTitle">فعال تبادلے</h4>
+                    <div class="swap-item">
+                        <span>Ali Ahmed (Graphic Design)</span>
+                        <span class="status-badge">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget Mockup -->
+    <div id="chat-widget" class="chat-widget glass">
+        <div class="chat-header-widget">
+            <span>ہنر چیٹ</span>
+            <button id="close-chat"><i data-lucide="minus"></i></button>
+        </div>
+        <div class="chat-body">
+            <div class="msg received">ہیلو! کیا آپ آج کینوا کی کلاس کے لیے دستیاب ہیں؟</div>
+            <div class="msg sent">جی بالکل، شام 6 بجے؟</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input" placeholder="Type a message...">
+            <button class="send-btn"><i data-lucide="send"></i></button>
+        </div>
+    </div>
+
+    <!-- Add Skill Modal -->
+    <div id="add-skill-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button id="add-skill-close" class="modal-close"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2 data-i18n="addSkill.title">نیا ہنر شامل کریں</h2>
+            </div>
+            <form id="add-skill-form" class="skill-form">
+                <div class="form-group">
+                    <label data-i18n="addSkill.name">Full Name (پورا نام)</label>
+                    <input type="text" id="user-name-input" required placeholder="Ali Ahmed...">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="addSkill.city">City (شہر)</label>
+                    <select id="user-city-input" required>
+                        <option value="Lahore">Lahore</option>
+                        <option value="Karachi">Karachi</option>
+                        <option value="Islamabad">Islamabad</option>
+                        <option value="Faisalabad">Faisalabad</option>
+                        <option value="Multan">Multan</option>
+                        <option value="Peshawar">Peshawar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="addSkill.offer">Skill You Offer (آپ کا ہنر)</label>
+                    <input type="text" id="skill-offer-input" required placeholder="e.g. Graphic Design">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="addSkill.want">Skill You Want (سیکھنا چاہتے ہیں)</label>
+                    <input type="text" id="skill-want-input" required placeholder="e.g. English Speaking">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="addSkill.contact">Phone or Email (رابطہ)</label>
+                    <input type="text" id="user-contact-input" required placeholder="0300-1234567 or email@domain.com">
+                </div>
+                <button type="submit" id="submit-skill-btn" class="cta-btn primary w-100 mt-2"
+                    data-i18n="addSkill.submit">ہنر پوسٹ کریں</button>
+            </form>
+            <!-- Success Message -->
+            <div id="form-success" class="form-success-msg" style="display: none;">
+                <i data-lucide="check-circle" class="success-icon"></i>
+                <h3 data-i18n="addSkill.successTitle">شکریہ!</h3>
+                <p data-i18n="addSkill.successMsg">آپ کا ہنر کامیابی سے شامل کر لیا گیا ہے۔</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-content glass" style="max-width: 900px;">
+            <button id="admin-close" class="modal-close"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2>Admin Collection View</h2>
+            </div>
+            <div class="admin-table-wrapper" style="overflow-x: auto; margin-top: 1rem;">
+                <table class="admin-table" style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 2px solid var(--primary-green);">
+                            <th style="padding: 10px;">Name</th>
+                            <th style="padding: 10px;">City</th>
+                            <th style="padding: 10px;">Offers</th>
+                            <th style="padding: 10px;">Wants</th>
+                            <th style="padding: 10px;">Contact</th>
+                            <th style="padding: 10px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-entries">
+                        <!-- Admin entries will be injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fail-safe script -->
+    <script>
+        (function () {
+            function emergencyHide() {
+                var loader = document.getElementById('loader');
+                if (loader && loader.style.display !== 'none') {
+                    console.log("Failsafe: Hiding loader");
+                    loader.style.opacity = '0';
+                    loader.style.pointerEvents = 'none';
+                    setTimeout(function () { loader.style.display = 'none'; }, 1000);
+                }
+            }
+            setTimeout(emergencyHide, 3000);
+            window.addEventListener('load', emergencyHide);
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
